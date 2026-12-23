@@ -1167,6 +1167,7 @@ body.dark-mode .mod .mhd{background:#1E1710!important}
         <span style="font-size:1.3rem">🪑</span>
         <div><div style="font-size:var(--fxs);color:var(--gray)">ສັ່ງໃຫ້ໂຕະ</div><div style="font-weight:700;color:var(--dark)" id="chk-tbl-label">-</div></div>
       </div>
+      <div class="fg2">
         <label class="fl">ຮູບແບບຊຳລະ</label>
         <div class="pm2">
           <div class="po2 sel" onclick="selPay('cash',this)"><span class="pic">💵</span>ເງິນສົດ</div>
@@ -2342,7 +2343,7 @@ function calcTotals(){
   const sub=A.cart.reduce((s,i)=>s+i.p*i.qty,0);
   if(A.coupon&&A.coupon.sub!==sub){A.coupon=null;setEl('cmsg','ກະຕ່າປ່ຽນ ກະລຸນາກົດໃຊ້ Coupon ໃໝ່');}
   const disc=A.coupon?(A.coupon.disc||0):0;
-  const del=(A.cart.length>0&&!A.selTable)?A.dFee:0;
+  const del=0;
   const tax=Math.round((sub-disc)*A.taxR/100);
   const tot=Math.max(0,sub-disc+del+tax);
   setEl('ss',fp(sub)); setEl('sdl',fp(del)); setEl('stx',fp(tax)); setEl('stot',fp(tot));
