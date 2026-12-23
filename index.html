@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ຮ້ານ 3 ອ້າຍນ້ອງ</title>
+<title>CORE CAFE</title>
 <!-- ============================================================
      PWA / App Icon tags — ວາງແທນ <link>,<meta> ເດີມທັງໝົດ
      ໃສ່ຢູ່ໃນ <head> ຂອງ index.html (ຫຼັງ <title>...</title>)
@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
-<meta name="apple-mobile-web-app-title" content="3 ອ້າຍນ້ອງ">
+<meta name="apple-mobile-web-app-title" content="CORE CAFE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -50,7 +50,7 @@ if ('serviceWorker' in navigator) {
 <style>
 :root{
   /* ຄຳ (Gold) — ຫຼັກ */
-  --gold:#C9971F;--gold-l:#FFD866;--gold-d:#8B6508;--price:#b51100;--price-old:#262626;
+  --gold:#0ed879;--gold-l:#FFD866;--gold-d:#8B6508;--price:#b51100;--price-old:#262626;
   /* ແດງລາຍລັກ (Lacquer red) — ຮອງ / accent */
   --lacq:#C9971F;--lacq-l:#FFD866;--lacq-d:#8B6508;
   /* ຫຍົກ (Jade) — accent ທີສາມ */
@@ -742,11 +742,25 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
 @media(prefers-reduced-motion:reduce){.li::after,.hero::before,.hero::after,.bp::after,.bco::after{animation:none!important;display:none!important}}
 #ms{background:rgba(255,255,255,.95)}
 
+/* ແບນເນີແຈ້ງ */
+.ho,.hero::before,.hero::after{display:none!important}
+.hsl img{filter:none!important}
+.hero{min-height:0!important;aspect-ratio:16/9;max-height:70vh;width:100%;cursor:pointer}
+.hero-wrap{margin-top:var(--hh)}
+
+/* ແກ້ calc ທີ່ຂາດຍະຫວ່າງ */
+.tc{bottom:calc(var(--sb) + 16px)}
+.mms{padding:20px 0 calc(var(--sb) + 16px)}
+footer{padding:32px 0 calc(90px + var(--sb))}
+
+/* ແຖບກະຕ່າລອຍ */
+#fab{display:none;position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 12px);max-width:520px;margin:auto;z-index:900;padding:14px 20px;border:none;border-radius:50px;background:var(--gold-d);color:#fff;font:700 1rem var(--fb);justify-content:space-between;box-shadow:var(--shadow-lg)}
+
 </style>
 </head>
 <body>
 
-<div id="ls"><div class="ll">🍽️ ຮ້ານ 3 ອ້າຍນ້ອງ</div><div class="lb"><div class="lf"></div></div><p style="color:var(--gray);font-size:var(--fxs);margin-top:12px">ກຳລັງໂຫຼດ...</p></div>
+<div id="ls"><div class="ll">🧋 CORE CAFE</div><div class="lb"><div class="lf"></div></div><p style="color:var(--gray);font-size:var(--fxs);margin-top:12px">ກຳລັງໂຫຼດ...</p></div>
 <div class="tc" id="tc"></div>
 
 <!-- PRINT MODAL -->
@@ -754,7 +768,7 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
 
 <!-- HEADER -->
 <header id="mh">
-  <a class="logo" onclick="showPage('home')"><div class="li" id="liw">🍽️</div><div class="lt" id="hn">ຮ້ານ 3 ອ້າຍນ້ອງ</div></a>
+  <a class="logo" onclick="showPage('home')"><div class="li" id="liw">🫖</div><div class="lt" id="hn">CORE CAFE</div></a>
   <nav>
     <a onclick="showPage('home');scrollTo2('hs')" class="ac"><span id="ic-nav-home">🏠</span> ໜ້າຫຼັກ</a>
     <a onclick="scrollTo2('ms')"><span id="ic-nav-menu">🍜</span> ເມນູ</a>
@@ -802,30 +816,15 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
 <!-- HOME PAGE -->
 <div id="hp">
   <div class="hero-wrap">
-    <section class="hero" id="hs">
+    <section class="hero" id="hs" onclick="if(!event.target.classList.contains('hdot'))scrollTo2('ms')">
       <div class="hsl-wrap" id="hsl"></div>
-      <div class="hc">
-        <div class="htg"><span id="ic-hero-badge">⭐</span> ບໍລິການເປັນກັນເອງ</div>
-        <h1 class="ht">ລົດຊາດດີ<br><span class="gd" id="htn">ຮ້ານ 3 ອ້າຍນ້ອງ</span></h1>
-        <p class="hst" id="hsb">ອາຫານລາວ ໄທ ຈີນ ແລະ ອີກຫຼາຍຢ່າງ</p>
-        <div class="ha">
-          <button class="bp" onclick="scrollTo2('ms')">🍽️ ສັ່ງເລີຍ</button>
-          <button class="bo" onclick="scrollTo2('trk-section')">📍 ຕິດຕາມ Order</button>
-        </div>
-        <div class="hss">
-          <div><div class="stn">200+</div><div class="stl">ເມນູ</div></div>
-          <div><div class="stn">4.9★</div><div class="stl">ຄະແນນ</div></div>
-          <div><div class="stn">5000+</div><div class="stl">ລູກຄ້າ</div></div>
-          <div><div class="stn">Fast</div><div class="stl">ສົ່ງໄວ</div></div>
-        </div>
-      </div>
       <div class="hd" id="hdots"></div>
     </section>
   </div>
 
   <div class="pb"><div class="pt">
     <div class="pi">🎉 WELCOME10 ຫຼຸດ 10%</div><div class="pi">🚚 ສົ່ງດ່ວນ ທົ່ວນະຄອນ</div>
-    <div class="pi">🍝 ເມນູໃໝ່ ປະຈຳວັນ</div><div class="pi">⭐ ອາຫານ Premium ລົດຊາດດີ</div>
+    <div class="pi">🧋 ເມນູໃໝ່ ປະຈຳວັນ</div><div class="pi">⭐ ອາຫານ Premium ລົດຊາດດີ</div>
     <div class="pi">🎉 WELCOME10 ຫຼຸດ 10%</div><div class="pi">🚚 ສົ່ງດ່ວນ ທົ່ວນະຄອນ</div>
     <div class="pi">🍝 ເມນູໃໝ່ ປະຈຳວັນ</div><div class="pi">⭐ ອາຫານ Premium ລົດຊາດດີ</div>
   </div></div>
@@ -848,9 +847,9 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
 
   <section id="ms">
     <div class="ctn">
-      <div class="sh"><div class="sl" style="font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.15em">🍜 ເມນູ</div><h2 class="stt">ເລືອກສັ່ງອາຫານ</h2><div class="sln"></div></div>
+      <div class="sh"><div class="sl" style="font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.15em">🧋 ເມນູ</div><h2 class="stt">ເລືອກສັ່ງເຄື່ອງດື່ມໄດ້ເລີຍ</h2><div class="sln"></div></div>
       <div class="cs" id="cats">
-        <div class="cc ac" onclick="filterCat('all',this)" data-id="all"><span class="ic">🍽️</span><span>ທັງໝົດ</span></div>
+        <div class="cc ac" onclick="filterCat('all',this)" data-id="all"><span class="ic">🧋</span><span>ທັງໝົດ</span></div>
       </div>
       <div class="srb">
         <span id="rc" style="color:var(--gray);font-size:var(--fsm)">ກຳລັງໂຫຼດ...</span>
@@ -868,17 +867,19 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
       </div>
     </div>
   </section>
+  
+  <button id="fab" onclick="toggleCart()"><span id="fab-n"></span><span id="fab-t"></span></button>
 
   <footer id="fs">
     <div class="ctn"><div class="fi2">
-      <div class="flt" id="fn">🍽️ ຮ້ານ 3 ອ້າຍນ້ອງ</div>
+      <div class="flt" id="fn">🍵 CORE CAFE</div>
       <div class="fct2">
         <div class="fci2">📞 <span id="fph">+856 20 5555 6666</span></div>
         <div class="fci2">📍 <span id="fad">ນະຄອນຫຼວງວຽງຈັນ</span></div>
         <div class="fci2">🕐 08:00 - 22:00</div>
       </div>
-      <div class="fso"><div class="fsb">🍽</div><div class="fsb">📸</div><div class="fsb">🥂</div></div>
-      <div class="fbt" id="fcp">© 2026 ຮ້ານ 3 ອ້າຍນ້ອງ. All rights reserved.</div>
+      <div class="fso"><div class="fsb">🍵</div><div class="fsb">📸</div><div class="fsb">🥂</div></div>
+      <div class="fbt" id="fcp">© 2027 CORE CAFE. All rights reserved.</div>
     </div></div>
   </footer>
 </div>
@@ -894,7 +895,7 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
       <div class="ani ac" onclick="aTab('dashboard')"><span class="ni" id="ic-a-dashboard">📊</span>Dashboard</div>
       <div class="ani" onclick="aTab('orders')"><span class="ni" id="ic-a-orders">📋</span>ລາຍການສັ່ງ <span class="nd" id="on" style="display:none;margin-left:4px"></span></div>
       <div class="ani" onclick="aTab('tables')"><span class="ni" id="ic-a-tables">🪑</span>ຈັດການໂຕະ</div>
-      <div class="ani" onclick="aTab('menu')"><span class="ni" id="ic-a-menu">🍽️</span>ຈັດການເມນູ</div>
+      <div class="ani" onclick="aTab('menu')"><span class="ni" id="ic-a-menu">🍵</span>ຈັດການເມນູ</div>
       <div class="ani" onclick="aTab('categories')"><span class="ni" id="ic-a-categories">🗂️</span>ໝວດໝູ່</div>
       <div class="ani" onclick="aTab('slides')"><span class="ni" id="ic-a-slides">🖼️</span>Slides</div>
       <div class="ani" onclick="aTab('promotions')"><span class="ni" id="ic-a-promotions">🎉</span>ໂປຣໂມຊັ່ນ</div>
@@ -1333,7 +1334,7 @@ body.radius-round{--r:22px;--rs:16px;--rl:32px}
 // สำคัญ: fetch ต้องใช้ Content-Type: text/plain (ไม่ใช่ application/json)
 // เพื่อให้เป็น "simple request" และหลีกเลี่ยง CORS preflight (OPTIONS)
 // ซึ่ง Apps Script ไม่รองรับ — ห้ามเปลี่ยนบรรทัดนี้เด็ดขาด
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-rLYhUNCqVZsvtCisAE7sfS-P8e71jRK83bAKSIz9wmbH1ybJJD9Fe__D6pMeesruJg/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyDWQD4jkHuEaIGy8p3aSSMb2k22JYxv3gJNW5jPLBq-FtqeELgKc1oCZg_PKdLIsRWGQ/exec';
 const POLL_INTERVAL = 25000; // 25s realtime polling
 
 // ============================================================
@@ -1507,7 +1508,7 @@ function updateOrderBadge(count) {
   if (count > 0) {
     document.title = '🔴 (' + count + ') Order ລໍຖ້າ!';
   } else {
-    const nm = (A.settings && A.settings.restaurant_name_lo) || 'ຮ້ານ 3 ອ້າຍນ້ອງ';
+    const nm = (A.settings && A.settings.restaurant_name_lo) || 'BAER SMOOTHIE';
     document.title = nm;
   }
 }
@@ -1541,7 +1542,7 @@ function startOrderPolling() {
   _pollTimer = setInterval(() => {
     pollForNewOrders();
     autoSyncAllSlips();
-  }, 8000);
+  }, 20000);
 }
 function stopOrderPolling() {
   if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
@@ -1686,7 +1687,8 @@ async function api(action, data={}, token=null, retry=2) {
       const r = await fetch(SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:b });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const t = await r.text();
-      return JSON.parse(t.replace(/^[^{[]*/,'').replace(/[^}\]]*$/,''));
+      return JSON.parse(t.replace(/^[^{[]*/,'').replace(/[^}\]]*$/,''),
+        (k,v)=>typeof v==='string'?v.replace(/</g,'‹').replace(/>/g,'›'):v);
     } catch(e) { if (i === retry) return { success:false, error:e.message }; await sleep(800*(i+1)); }
   }
 }
@@ -1737,7 +1739,6 @@ window.addEventListener('DOMContentLoaded', function() {
     if (e.target === document.getElementById('pm')) closePM();
   });
   if (A.selTable) populateCartTableSel(A.selTable);
-  loadCustomTheme();
 });
 
 // ============================================================
@@ -1958,7 +1959,7 @@ async function loadSettings(force = false) {
 }
 function applySettings() {
   const s = A.settings;
-  const nm = s['restaurant_name_'+A.lang] || s.restaurant_name_lo || 'ຮ້ານ 3 ອ້າຍນ້ອງ';
+  const nm = s['restaurant_name_'+A.lang] || s.restaurant_name_lo || 'BAER SMOOTHIE';
   document.title=nm; setEl('hn',nm); setEl('fn','🍽️ '+nm);
   setEl('fph',s.phone||''); setEl('fad',s.address_lo||'');
   setEl('fcp','© 2026 '+nm+'. All rights reserved.');
@@ -2204,7 +2205,7 @@ function renderMenu() {
   else if (A.sort==='popular') items=items.filter(i=>i.is_popular===true||i.is_popular==='TRUE');
   else if (A.sort==='promo') items=items.filter(i=>i.is_promotion===true||i.is_promotion==='TRUE');
   setEl('rc','ພົບ '+items.length+' ລາຍການ');
-  if (!items.length){g.innerHTML='<div class="es" style="grid-column:1/-1"><div class="ei">🍽️</div><h3>ບໍ່ພົບລາຍການ</h3></div>';return;}
+  if (!items.length){g.innerHTML='<div class="es" style="grid-column:1/-1"><div class="ei">🧋</div><h3>ບໍ່ພົບລາຍການ</h3></div>';return;}
   g.innerHTML=items.map(mkCard).join('');
 }
 function mkCard(item) {
@@ -2318,22 +2319,25 @@ function addCart(item,qty=1,note='',addons=[]){
   if(ex) ex.qty+=qty; else A.cart.push({id:item.id,nm,p,img:item.image_url,qty,note,addons:addons||[]});
   saveCart(); updateCartUI();
 }
-function remCart(id){A.cart=A.cart.filter(c=>c.id!==id);saveCart();updateCartUI();}
-function updQty(id,d){const i=A.cart.find(c=>c.id===id);if(!i)return;i.qty=Math.max(1,i.qty+d);saveCart();updateCartUI();}
+function remCart(x){A.cart.splice(x,1);saveCart();updateCartUI();renderMenu();}
+function updQty(x,d){const i=A.cart[x];if(!i)return;i.qty=Math.max(1,i.qty+d);saveCart();updateCartUI();renderMenu();}
 function saveCart(){try{localStorage.setItem('cart',JSON.stringify(A.cart));}catch(e){}}
 function updateCartUI(){
   const ct=A.cart.reduce((s,i)=>s+i.qty,0);
   const bg=document.getElementById('cbg'); setEl('cct',ct);
   if(bg){bg.textContent=ct;bg.style.display=ct>0?'flex':'none';}
-  renderCart(); calcTotals();
+  renderCart(); const t=calcTotals();
+  const f=document.getElementById('fab');
+  if(f){f.style.display=ct?'flex':'none';setEl('fab-n','🛒 '+ct+' ລາຍການ');setEl('fab-t',fp(t.tot));}
 }
 function renderCart(){
   const l=document.getElementById('cil'); if(!l) return;
   if(!A.cart.length){l.innerHTML='<div class="es"><div class="ei">🛒</div><h3>ກະຕ່າວ່າງ</h3></div>';return;}
-  l.innerHTML=A.cart.map(i=>'<div class="ci"><img class="cimg" src="'+(i.img||'')+'" onerror="this.style.display=\'none\'"><div class="cin"><div class="cin-n">'+i.nm+'</div>'+(i.note?'<div style="font-size:.68rem;color:var(--orange)">📝 '+i.note+'</div>':'')+(i.addons&&i.addons.length?'<div style="font-size:.68rem;color:var(--gold-d)">✨ '+i.addons.map(a=>a.name).join(', ')+'</div>':'')+'<div class="cin-p">'+fp(i.p*i.qty)+'</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="qc"><button class="qb" onclick="updQty(\''+i.id+'\',-1)">−</button><span class="qn">'+i.qty+'</span><button class="qb" onclick="updQty(\''+i.id+'\',1)">+</button></div><button onclick="remCart(\''+i.id+'\')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:var(--fxs)">🗑 ລຶບ</button></div></div>').join('');
+  l.innerHTML=A.cart.map((i,x)=>'<div class="ci"><img class="cimg" src="'+(i.img||'')+'" onerror="this.style.display=\'none\'"><div class="cin"><div class="cin-n">'+i.nm+'</div>'+(i.note?'<div style="font-size:.68rem;color:var(--orange)">📝 '+i.note+'</div>':'')+(i.addons&&i.addons.length?'<div style="font-size:.68rem;color:var(--gold-d)">✨ '+i.addons.map(a=>a.name).join(', ')+'</div>':'')+'<div class="cin-p">'+fp(i.p*i.qty)+'</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="qc"><button class="qb" onclick="updQty('+x+',-1)">−</button><span class="qn">'+i.qty+'</span><button class="qb" onclick="updQty('+x+',1)">+</button></div><button onclick="remCart('+x+')" style="background:none;border:none;color:var(--red);cursor:pointer">🗑 ລຶບ</button></div></div>').join('');
 }
 function calcTotals(){
   const sub=A.cart.reduce((s,i)=>s+i.p*i.qty,0);
+  if(A.coupon&&A.coupon.sub!==sub){A.coupon=null;setEl('cmsg','ກະຕ່າປ່ຽນ ກະລຸນາກົດໃຊ້ Coupon ໃໝ່');}
   const disc=A.coupon?(A.coupon.disc||0):0;
   const del=(A.cart.length>0&&!A.selTable)?A.dFee:0;
   const tax=Math.round((sub-disc)*A.taxR/100);
@@ -2348,7 +2352,7 @@ async function applyCoupon(){
   const {sub}=calcTotals();
   const r=await api('validateCoupon',{code,subtotal:sub});
   const m=document.getElementById('cmsg');
-  if(r&&r.success){A.coupon={code,disc:r.discount};m.style.color='var(--green)';m.textContent='✅ ຫຼຸດ '+fp(r.discount);updateCartUI();}
+  if(r&&r.success){A.coupon={code,disc:r.discount,sub};m.style.color='var(--green)';m.textContent='✅ ຫຼຸດ '+fp(r.discount);updateCartUI();}
   else{A.coupon=null;m.style.color='var(--red)';m.textContent='❌ '+(r?r.error:'Error');}
 }
 function toggleFav(id,btn){
@@ -2495,6 +2499,7 @@ async function placeOrder() {
   const ph = (document.getElementById('cp').value||'').trim();
   if(!A.cart.length){toast('ກະຕ່າວ່າງ','err');return;}
   if(!nm){toast('ໃສ່ຊື່ລູກຄ້າ','err');return;}
+  if(!ph){toast('ໃສ່ເບີໂທ','err');return;}
   const t = calcTotals();
   const btn = document.querySelector('#chkm .bp');
   if(btn){btn.disabled=true;btn.textContent='⏳ ກຳລັງສັ່ງ...';}
@@ -3142,7 +3147,7 @@ function _renderPrintInvoice(o) {
   document.getElementById('ic').innerHTML =
     '<div class="il" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">' +
     (s.logo_url ? '<img src="' + cdurl(s.logo_url) + '" style="width:52px;height:52px;object-fit:cover;border-radius:10px" onerror="this.style.display=\'none\'">' : '') +
-    '<span>' + (s.restaurant_name_lo||'ຮ້ານ 3 ອ້າຍນ້ອງ') + '</span></div>' +
+    '<span>' + (s.restaurant_name_lo||'BAER SMOOTHIE') + '</span></div>' +
     '<div class="is">' + (s.phone||'') + ' | ' + (s.address_lo||'') + '</div><hr>' +
     '<div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:6px"><span>Order: <b>#' + (o.id||'').slice(0,6).toUpperCase() + '</b></span></div>' +
     tableInfo +
@@ -3159,7 +3164,7 @@ function _renderPrintInvoice(o) {
       '<div style="font-size:.78rem;line-height:2">🏦 <b>' + (s.bank_name||'') + '</b><br>📋 <b>' + (s.bank_account||'') + '</b><br>👤 <b>' + (s.bank_account_name||'') + '</b></div>' +
       (s.bank_qr_url ? '<div style="text-align:center;margin-top:10px"><img src="' + cdurl(s.bank_qr_url) + '" style="width:140px;height:140px;object-fit:contain;border:2px solid #B8860B;border-radius:8px"></div>' : '') +
       '</div>' : '') +
-    '<div class="if">ຂໍຂອບໃຈ! 🙏<br>' + (s.restaurant_name_lo||'3 ອ້າຍນ້ອງ') + '</div>';
+    '<div class="if">ຂໍຂອບໃຈ! 🙏<br>' + (s.restaurant_name_lo||'BAER SMOOTHIE') + '</div>';
 
   const m = document.getElementById('pm');
   m.style.display = 'flex';
