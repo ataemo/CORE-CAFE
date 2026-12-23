@@ -756,6 +756,9 @@ footer{padding:32px 0 calc(90px + var(--sb))}
 /* ແຖບກະຕ່າລອຍ */
 #fab{display:none;position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 12px);max-width:520px;margin:auto;z-index:900;padding:14px 20px;border:none;border-radius:50px;background:var(--gold-d);color:#fff;font:700 1rem var(--fb);justify-content:space-between;box-shadow:var(--shadow-lg)}
 
+.mod .mhd{background:#fff!important;z-index:5}
+body.dark-mode .mod .mhd{background:#1E1710!important}
+
 </style>
 </head>
 <body>
@@ -1681,6 +1684,7 @@ const CACHE = {
 // API — fetch แบบ simple request (text/plain) เพื่อข้าม CORS preflight
 // ============================================================
 async function api(action, data={}, token=null, retry=2) {
+  if (['createOrder','giveTip','requestSong','addFinanceRecord'].includes(action)) retry = 0;
   for (let i = 0; i <= retry; i++) {
     try {
       const b = JSON.stringify({ action, data, token: token || A.token || '' });
@@ -2246,6 +2250,7 @@ function cartControlHtml(item){
 }
 function cardQtyChange(id, delta){
   const item = A.menu.find(m=>m.id===id); if(!item) return;
+  if (delta > 0 && parseAddons(item).length) { openFood(id); return; }
   let entry = A.cart.find(c=>c.id===id && !c.note && (!c.addons||c.addons.length===0));
   if (delta > 0) {
     if (entry) { entry.qty += 1; saveCart(); updateCartUI(); }
@@ -2278,13 +2283,7 @@ function openFood(id) {
   if(item.special_price&&parseFloat(item.special_price)>0&&(item.is_promotion===true||item.is_promotion==='TRUE')){fo.textContent=fp(parseFloat(item.price));fo.style.display='block';}else fo.style.display='none';
   const tbnEl=document.getElementById('fmtbn');
   if(tbnEl) tbnEl.innerHTML=item.table_note?'<span style="background:rgba(200,90,26,.08);border:1px solid rgba(200,90,26,.2);border-radius:6px;padding:4px 10px;color:var(--orange)">📋 '+item.table_note+'</span>':'';
-  let addons=[]; try{addons=item.addons?JSON.parse(item.addons):[];}catch(e){}
-  A.curAddonsAvail=addons; A.curAddons=[];
-  const awrap=document.getElementById('fmaddons-wrap'), alist=document.getElementById('fmaddons-list');
-  if(addons.length){
-    awrap.style.display='block';
-    alist.innerHTML=addons.map((a,i)=>'<div class="addon-pill" onclick="toggleAddon('+i+',this)"><span>'+a.name+'</span><span class="ap-price">'+fp(a.price)+'</span></div>').join('');
-  }else awrap.style.display='none';
+  renderCustomerOptions(item);
   setEl('mq','1'); setVal('fmnote',''); openModal('fdm');
 }
 function mqFn(d){A.mqv=Math.max(1,(A.mqv||1)+d);setEl('mq',A.mqv);}
@@ -2295,15 +2294,33 @@ function addFromModal(){
   closeModal('fdm');toast('✅ ເພີ່ມເຂົ້າກະຕ່າ','success');
 }
 
-function toggleAddon(i, el){
-  el.classList.toggle('sel');
-  const addon=A.curAddonsAvail[i];
-  const idx=A.curAddons.findIndex(a=>a.name===addon.name);
-  if(el.classList.contains('sel')){ if(idx===-1) A.curAddons.push(addon); }
-  else { if(idx!==-1) A.curAddons.splice(idx,1); }
-  const base=gp(A.curItem);
-  const addTot=A.curAddons.reduce((s,a)=>s+(a.price||0),0);
-  setElHtml('fmp', fp(base+addTot)+(A.curItem.unit?' <span style="font-size:.9rem;color:var(--gray)">/'+A.curItem.unit+'</span>':''));
+function renderCustomerOptions(item){
+  A.curAddonsAvail = parseAddons(item); A.curAddons = [];
+  ['temp','sweet'].forEach(g => {
+    const l = A.curAddonsAvail.filter(a => groupOf(a) === g);
+    if (l.length) A.curAddons.push((g==='sweet' && l.find(a => a.name==='100%')) || l[0]);
+  });
+  drawCustomerOptions();
+}
+function drawCustomerOptions(){
+  const wrap = document.getElementById('fmaddons-wrap'), box = document.getElementById('fmaddons-list');
+  wrap.style.display = A.curAddonsAvail.length ? 'block' : 'none';
+  box.className = '';
+  box.innerHTML = Object.entries(OPT_GROUPS).map(([g,cfg]) => {
+    const pills = A.curAddonsAvail.map((a,i) => groupOf(a) !== g ? '' :
+      '<div class="addon-pill'+(A.curAddons.includes(a)?' sel':'')+'" onclick="toggleAddon('+i+')">' +
+      (A.curAddons.includes(a)?'✓ ':'') + '<span>'+a.name+'</span>' +
+      (a.price > 0 ? '<span class="ap-price">+'+fp(a.price)+'</span>' : '') + '</div>').join('');
+    return pills ? '<div style="margin-top:10px"><b>'+cfg.title+'</b><div class="addon-grid">'+pills+'</div></div>' : '';
+  }).join('');
+  const total = gp(A.curItem) + A.curAddons.reduce((s,a) => s+(Number(a.price)||0), 0);
+  setElHtml('fmp', fp(total) + (A.curItem.unit ? ' <span style="font-size:.9rem;color:var(--gray)">/'+A.curItem.unit+'</span>' : ''));
+}
+function toggleAddon(i){
+  const a = A.curAddonsAvail[i], g = groupOf(a);
+  if (OPT_GROUPS[g].single) A.curAddons = A.curAddons.filter(x => groupOf(x) !== g).concat(a);
+  else A.curAddons = A.curAddons.includes(a) ? A.curAddons.filter(x => x !== a) : A.curAddons.concat(a);
+  drawCustomerOptions();
 }
 
 function qAdd(id){const item=A.menu.find(m=>m.id===id);if(item){addCart(item,1);toast('✅ ເພີ່ມ','success');}}
@@ -2486,12 +2503,9 @@ function clearSlip() {
 }
 
 function cartItemNote(i){
-  const addonPart = (i.addons && i.addons.length)
-    ? i.addons.map(a => a.name + ' (+' + fp(a.price) + ')').join(', ')
-    : '';
-  if (addonPart && i.note) return '✨ ' + addonPart + ' | 📝 ' + i.note;
-  if (addonPart) return '✨ ' + addonPart;
-  return i.note || '';
+  const opts = (i.addons||[]).map(a =>
+    (groupOf(a)==='sweet' ? 'ຫວານ ' : '') + a.name + (a.price > 0 ? ' (+'+fp(a.price)+')' : '')).join(', ');
+  return [opts && '✨ '+opts, i.note && '📝 '+i.note].filter(Boolean).join(' | ');
 }
 
 async function placeOrder() {
@@ -2515,7 +2529,7 @@ async function placeOrder() {
     note: (document.getElementById('cn2').value||''),
     payment_method: A.selPay2||'cash',
     slip_url: '',
-    items:A.cart.map(i=>({menu_id:i.id,menu_name:i.nm,quantity:i.qty,unit_price:i.p,item_note:cartItemNote(i)})),
+    items:A.cart.map(i=>({menu_id:i.id,menu_name:i.nm,quantity:i.qty,unit_price:i.p,item_note:cartItemNote(i), addons:(i.addons||[]).map(a=>a.name)})),
     subtotal:t.sub, discount:t.disc, delivery_fee:t.del, tax:t.tax, total:t.tot,
     coupon_code: A.coupon?A.coupon.code:''
   });
@@ -2563,7 +2577,7 @@ async function placeOrderTable(){
     note:'',
     payment_method:'cash',
     slip_url:'',
-    items:A.cart.map(i=>({menu_id:i.id,menu_name:i.nm,quantity:i.qty,unit_price:i.p,item_note:cartItemNote(i)})),
+    items:A.cart.map(i=>({menu_id:i.id,menu_name:i.nm,quantity:i.qty,unit_price:i.p,item_note:cartItemNote(i), addons:(i.addons||[]).map(a=>a.name)})),
     subtotal:t.sub,discount:t.disc,delivery_fee:0,tax:t.tax,total:t.tot,
     coupon_code:A.coupon?A.coupon.code:''
   });
@@ -3551,21 +3565,81 @@ function openMenuForm(id){
   calcProfit(); openModal('mfm');
 }
 
+const OPT_GROUPS = {
+  temp:  {title:'☕ ປະເພດ (ເລືອກ 1)', single:true,  items:['ຮ້ອນ','ເຢັນ','ປັ່ນ']},
+  sweet: {title:'🍯 ຄວາມຫວານ (ເລືອກ 1)', single:true, items:['20%','30%','50%','80%','100%']},
+  milk:  {title:'🥛 ນົມ', single:false, items:['Oat milk']},
+  extra: {title:'✨ ເພີ່ມພິເສດ', single:false, items:['ເພີ່ມຊ໋ອດກາເຟ','ເພີ່ມວີບຄີມ']}
+};
+function groupOf(a){
+  if (a.group && OPT_GROUPS[a.group]) return a.group;
+  return Object.keys(OPT_GROUPS).find(g => OPT_GROUPS[g].items.includes(a.name)) || 'extra';
+}
+function parseAddons(item){
+  try { const l = JSON.parse(item.addons || '[]'); return Array.isArray(l) ? l : []; }
+  catch(e) { return []; }
+}
+
 let _mfAddons = [];
-function addAddonRow(name='', price=0) {
-  _mfAddons.push({name, price});
+function sortAddons(){
+  const order = Object.values(OPT_GROUPS).flatMap(g => g.items);
+  const pos = a => { const i = order.indexOf(a.name); return i < 0 ? 999 : i; };
+  _mfAddons.sort((a,b) => pos(a) - pos(b));
+}
+function optToggle(g, i, on){
+  const name = OPT_GROUPS[g].items[i];
+  _mfAddons = _mfAddons.filter(a => a.name !== name);
+  if (on) _mfAddons.push({name, price:0, group:g});
+  sortAddons(); renderAddonRows();
+}
+function optAll(g){
+  OPT_GROUPS[g].items.forEach(name => {
+    if (!_mfAddons.some(a => a.name === name)) _mfAddons.push({name, price:0, group:g});
+  });
+  sortAddons(); renderAddonRows();
+}
+function addAddonRow(){
+  const name = (prompt('ຊື່ຕົວເລືອກໃໝ່:') || '').trim();
+  if (!name || _mfAddons.some(a => a.name === name)) return;
+  _mfAddons.push({name, price:0, group:'extra'});
   renderAddonRows();
 }
-function renderAddonRows() {
+function renderAddonRows(){
   const c = document.getElementById('mf-addons-list');
   if (!c) return;
-  c.innerHTML = _mfAddons.map((a,i)=>
-    '<div style="display:flex;gap:8px;align-items:center">'+
-    '<input class="fi" placeholder="ຊື່ຕົວເລືອກ ເຊັ່ນ ໄຂ່ດາວ" value="'+(a.name||'')+'" oninput="_mfAddons['+i+'].name=this.value" style="flex:2">'+
-    '<input type="number" class="fi" placeholder="ລາຄາ" value="'+(a.price||0)+'" oninput="_mfAddons['+i+'].price=parseFloat(this.value)||0" style="flex:1">'+
-    '<button type="button" class="abt bd" onclick="_mfAddons.splice('+i+',1);renderAddonRows()">🗑</button>'+
-    '</div>'
-  ).join('');
+  const row = (label, idx, check) =>
+    '<div style="display:flex;gap:8px;align-items:center;min-height:40px">' +
+    '<label style="flex:1;display:flex;gap:10px;align-items:center;cursor:pointer">' + check + label + '</label>' +
+    (idx < 0 ? '' :
+      '<span style="font-size:var(--fxs);color:var(--gray)">+ກີບ</span>' +
+      '<input type="number" min="0" class="fi" style="width:110px" value="' + (_mfAddons[idx].price||0) + '" oninput="_mfAddons['+idx+'].price=Math.max(0,parseFloat(this.value)||0)">') +
+    '</div>';
+  const box = 'style="width:20px;height:20px;accent-color:var(--gold-d)"';
+  c.innerHTML = Object.entries(OPT_GROUPS).map(([g,cfg]) => {
+    let html = cfg.items.map((name,i) => {
+      const idx = _mfAddons.findIndex(a => a.name === name);
+      return row(name, idx, '<input type="checkbox" '+box+(idx>=0?' checked':'')+' onchange="optToggle(\''+g+'\','+i+',this.checked)">');
+    }).join('');
+    _mfAddons.forEach((a,idx) => {
+      if (groupOf(a) === g && !cfg.items.includes(a.name))
+        html += row(a.name, idx, '<button type="button" class="abt bd" onclick="_mfAddons.splice('+idx+',1);renderAddonRows()">🗑</button>');
+    });
+    return '<div style="border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 12px">' +
+      '<div style="display:flex;justify-content:space-between"><b>'+cfg.title+'</b>' +
+      '<button type="button" class="abt bpr2" onclick="optAll(\''+g+'\')">ເລືອກທັງໝົດ</button></div>' + html + '</div>';
+  }).join('') +
+  '<button type="button" class="abt be2" onclick="copyOptionsToCategory()">📋 ໃຊ້ຕົວເລືອກນີ້ກັບທຸກເມນູໃນໝວດດຽວກັນ</button>';
+}
+async function copyOptionsToCategory(){
+  const list = A.menu.filter(m => m.category_id === getVal('mfcat'));
+  if (!list.length || !confirm('ຂຽນທັບຕົວເລືອກຂອງ ' + list.length + ' ເມນູ?')) return;
+  let ok = 0;
+  for (const m of list) {
+    toast('⏳ ' + (ok+1) + '/' + list.length, 'info');
+    const r = await api('updateMenuItem', {id:m.id, addons:JSON.stringify(_mfAddons)});
+    if (r && r.success) { m.addons = JSON.stringify(_mfAddons); ok++; }
+  }
+  toast('✅ ສຳເລັດ ' + ok + '/' + list.length, 'success');
 }
 
 async function saveMenu(){
